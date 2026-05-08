@@ -50,6 +50,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
   const scatterCenter = useRef<{ x: number; y: number } | null>(null)
   const scatterStrength = useRef(0)
   const recover = useRef(1)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   
 
@@ -77,6 +78,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
       const b = lastBlobRef.current
       await saveAllState(cfgRef.current, b ?? null)
     }
+    const onUpload = () => inputRef.current?.click()
     const setup = async () => {
       const app = new PixiApp()
       await app.init({ resizeTo: window, backgroundAlpha: 0 })
@@ -132,6 +134,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
       window.addEventListener('pointerleave', onLeave)
       window.addEventListener('clear-image', onClear)
       window.addEventListener('save-image', onSave)
+      window.addEventListener('upload-image', onUpload)
     }
     setup()
     return () => {
@@ -140,6 +143,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
       window.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('clear-image', onClear)
       window.removeEventListener('save-image', onSave)
+      window.removeEventListener('upload-image', onUpload)
       appRef.current?.destroy(true)
       appRef.current = null
       containerRef.current = null
@@ -309,7 +313,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
           <div className="pointer-events-auto bg-black/50 p-8 rounded-xl backdrop-blur-sm border border-white/10 flex flex-col items-center gap-4">
             <div className="text-white text-xl font-bold">暂无图片</div>
             <div className="text-gray-400 text-sm">请上传一张图片以开始体验粒子效果</div>
-            <Button as="label" htmlFor="__file_input__" color="primary" size="lg" className="cursor-pointer font-bold shadow-lg">
+            <Button onPress={() => inputRef.current?.click()} color="primary" size="lg" className="cursor-pointer font-bold shadow-lg">
               上传图片
             </Button>
           </div>
@@ -320,6 +324,7 @@ export function ParticleStage({ cfg }: { cfg: ParticleConfig }) {
         type="file"
         accept="image/*"
         className="hidden"
+        ref={inputRef}
         id="__file_input__"
         onChange={(e) => {
           const f = e.target.files?.[0]

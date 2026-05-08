@@ -99,7 +99,7 @@ export function Controls({ cfg, onChange, onClear, onSave }: ControlsProps) {
                   <Switch isSelected={cfg.showGrid || false} onValueChange={(v) => onChange({ showGrid: v })} />
                 </div>
                 <div className="flex gap-3">
-                  <Button as="label" htmlFor="__file_input__" color="secondary">
+                  <Button onPress={() => window.dispatchEvent(new CustomEvent('upload-image'))} color="secondary">
                     上传图片
                   </Button>
                   <Button color="primary" variant="solid" onPress={() => {
